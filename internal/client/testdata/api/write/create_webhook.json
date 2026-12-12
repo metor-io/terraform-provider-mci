@@ -1,0 +1,11 @@
+{
+  "name": "gitlab-tag",
+  "spec": "release",
+  "args": "{\"tag\": body.ref}",
+  "when": "body.object_kind == 'tag_push'",
+  "verify": {
+    "kind": "token",
+    "header": "X-Gitlab-Token"
+  },
+  "body_format": "json"
+}
